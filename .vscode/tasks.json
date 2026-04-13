@@ -1,0 +1,60 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Generate Debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset windows-default"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Generate Release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--preset windows-release"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset WindowsDebug"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "dependsOn": [
+                "Generate Debug"
+            ]
+        },
+        {
+            "label": "Build Release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset WindowsRelease"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build"
+            },
+            "dependsOn": [
+                "Generate Release"
+            ]
+        }
+    ]
+}

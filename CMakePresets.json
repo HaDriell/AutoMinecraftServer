@@ -1,0 +1,47 @@
+{
+    "version": 10,
+    "configurePresets": [
+        {
+            "name": "windows-default",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/Build/${presetName}",
+            "architecture":{
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_MAKE_PROGRAM": "${sourceDir}/tools/ninja/ninja.exe"
+            },
+            "environment": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "1",
+                "BUILD_SHARED_LIBS": "no"
+            }
+        },
+        {
+            "name": "windows-release",
+            "inherits":["windows-default"],
+            "binaryDir": "${sourceDir}/Build/${presetName}",
+            "architecture":{
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    
+    "buildPresets": [
+        {
+            "name": "WindowsDebug",
+            "configurePreset": "windows-default"
+        },
+        {
+            "name": "WindowsRelease",
+            "configurePreset": "windows-release"
+        }
+
+    ]
+}
