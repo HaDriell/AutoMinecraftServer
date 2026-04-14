@@ -284,7 +284,7 @@ bool MinecraftServer::IsFileExcludedFromUpdate(std::filesystem::path const& path
 {
     auto found = std::find(m_ExcludedFiles.begin(), m_ExcludedFiles.end(), path);
 
-    if (found == m_ExcludedFiles.end())
+    if (found != m_ExcludedFiles.end())
     {
         return std::filesystem::exists(path);
     }
